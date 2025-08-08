@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agibank - Cancelamento de Cartão</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Tela de Cadastro -->
+    <div id="cadastro-screen" class="screen active">
+        <div class="container">
+            <div class="header">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <span>agi</span>
+                    </div>
+                </div>
+                <h1>Cancelamento de Cartão</h1>
+                <p class="subtitle">Preencha seus dados para solicitar o cancelamento</p>
+            </div>
+
+            <form id="cancelamento-form" class="form">
+                <div class="form-group">
+                    <label for="nome">Nome Completo</label>
+                    <input type="text" id="nome" name="nome" required>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="cpf">CPF (opcional)</label>
+                    <input type="text" id="cpf" name="cpf" placeholder="000.000.000-00">
+                    <i class="fas fa-id-card input-icon"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail (opcional)</label>
+                    <input type="email" id="email" name="email">
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="telefone">Telefone (opcional)</label>
+                    <input type="tel" id="telefone" name="telefone" placeholder="(00) 00000-0000">
+                    <i class="fas fa-phone input-icon"></i>
+                </div>
+
+
+
+                <div class="form-group">
+                    <label for="motivo">Motivo do Cancelamento</label>
+                    <select id="motivo" name="motivo" required>
+                        <option value="">Selecione o motivo</option>
+                        <option value="nao-uso">Não uso mais o cartão</option>
+                        <option value="anuidade">Anuidade muito alta</option>
+                        <option value="outro-banco">Mudança para outro banco</option>
+                        <option value="problemas">Problemas com o serviço</option>
+                        <option value="outros">Outros motivos</option>
+                    </select>
+                    <i class="fas fa-chevron-down select-icon"></i>
+                </div>
+
+                <div class="form-group">
+                    <label for="observacoes">Observações (opcional)</label>
+                    <textarea id="observacoes" name="observacoes" rows="3" placeholder="Descreva detalhes adicionais se necessário"></textarea>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="termos" name="termos" required>
+                    <label for="termos">Concordo com os <a href="#">termos e condições</a> e autorizo o cancelamento do cartão</label>
+                </div>
+
+                <button type="submit" class="btn-primary">
+                    <i class="fas fa-paper-plane"></i>
+                    Solicitar Cancelamento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Tela de Aguardo -->
+    <div id="aguardo-screen" class="screen">
+        <div class="container">
+            <div class="success-content">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Solicitação Enviada!</h2>
+                <p>Sua solicitação de cancelamento foi recebida com sucesso.</p>
+                
+                <div class="info-card">
+                    <h3>Próximos Passos:</h3>
+                    <ul>
+                        <li><i class="fas fa-clock"></i> Processamento em até 5 dias úteis</li>
+                        <li><i class="fas fa-envelope"></i> Confirmação por e-mail</li>
+                        <li><i class="fas fa-phone"></i> Possível contato para confirmação</li>
+                    </ul>
+                </div>
+
+                <div class="protocol">
+                    <strong>Protocolo: <span id="numero-protocolo"></span></strong>
+                </div>
+
+                <div class="historico-section">
+                    <h3>Histórico de Solicitações</h3>
+                    <div id="lista-historico" class="historico-lista">
+                        <!-- Histórico será carregado aqui -->
+                    </div>
+                </div>
+
+                <button class="btn-secondary" onclick="voltarInicio()">
+                    <i class="fas fa-arrow-left"></i>
+                    Nova Solicitação
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
